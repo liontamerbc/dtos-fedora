@@ -12,7 +12,7 @@ os.environ["PATH"] = os.pathsep.join([
 ])
 
 from libqtile import qtile, layout, bar, widget, hook
-from libqtile.config import Click, Drag, DropDown, Group, KeyChord, Key, Match, ScratchPad, Screen
+from libqtile.config import Click, Drag, Group, KeyChord, Key, Match, Screen
 from libqtile.lazy import lazy
 from libqtile.log_utils import logger
 from typing import List  # noqa: F401
@@ -476,22 +476,6 @@ def build_screen_groups(screen_index):
 
 screen_groups = {index: build_screen_groups(index) for index in range(NUM_SCREENS)}
 groups = [grp for screen_list in screen_groups.values() for grp in screen_list]
-groups.append(
-    ScratchPad(
-        "scratchpad",
-        [
-            DropDown(
-                "steam",
-                "steam",
-                width=0.82,
-                height=0.85,
-                x=0.09,
-                y=0.075,
-                on_focus_lost_hide=False,
-            )
-        ],
-    )
-)
 
 # Use custom bindings below instead of simple_key_binder to keep groups pinned per screen
 dgroups_key_binder = None
@@ -509,49 +493,6 @@ for index, base in enumerate(BASE_GROUPS, start=1):
             lazy.function(move_window_to_group(base)),
             desc=f"Move window to {base} on current monitor"),
     ])
-
-def _is_steam_window(win):
-    try:
-        wm_classes = win.get_wm_class() or []
-    except Exception:
-        return False
-    return any(c.lower() in ("steam", "steamwebhelper") for c in wm_classes)
-
-
-def toggle_steam(qtile):
-    steam_wins = [
-        w for grp in qtile.groups for w in grp.windows
-        if _is_steam_window(w)
-    ]
-    if not steam_wins:
-        qtile.spawn("steam")
-        return
-
-    current = qtile.current_group
-    on_current = [w for w in steam_wins if w.group == current]
-    if on_current:
-        for w in on_current:
-            if "scratchpad" in qtile.groups_map:
-                w.togroup("scratchpad", switch_group=False)
-    else:
-        win = steam_wins[0]
-        win.togroup(current.name, switch_group=False)
-        win.floating = True
-        scr = qtile.current_screen
-        w_width = int(scr.width * 0.82)
-        w_height = int(scr.height * 0.85)
-        win.set_size_floating(w_width, w_height)
-        win.set_position_floating(
-            scr.x + (scr.width - w_width) // 2,
-            scr.y + (scr.height - w_height) // 2,
-        )
-        win.bring_to_front()
-        win.focus(warp=True)
-
-
-keys.append(
-    Key([mod], "g", lazy.function(toggle_steam), desc="Toggle Steam window")
-)
 
 
 # After restart, force BSP as the default layout (GFX stays floating)
@@ -579,32 +520,6 @@ def _has_steam_game_env(client):
         return False
 
 
-def _hide_steam_windows():
-    if "scratchpad" not in qtile.groups_map:
-        return
-    for grp in list(qtile.groups):
-        if grp.name == "scratchpad":
-            continue
-        for w in list(grp.windows):
-            if _is_steam_window(w):
-                w.togroup("scratchpad", switch_group=False)
-
-
-@hook.subscribe.setgroup
-@hook.subscribe.current_screen_change
-def hide_steam_on_switch():
-    current_grp = qtile.current_group
-    if not current_grp:
-        return
-    for grp in list(qtile.groups):
-        if grp.name == "scratchpad":
-            continue
-        if grp.name.startswith("GAME-") or grp != current_grp:
-            for w in list(grp.windows):
-                if _is_steam_window(w):
-                    w.togroup("scratchpad", switch_group=False)
-
-
 @hook.subscribe.client_new
 def route_steam_windows(client):
     wm_classes = [c.lower() for c in (client.get_wm_class() or [])]
@@ -616,25 +531,9 @@ def route_steam_windows(client):
     ) or (not is_steam_client and _has_steam_game_env(client))
 
     if is_steam_game:
-        _hide_steam_windows()
         target = group_name("GAME", screen_index)
         if target in qtile.groups_map:
             client.togroup(target, switch_group=True)
-    elif is_steam_client:
-        current_grp = qtile.current_group
-        if current_grp and current_grp.name.startswith("GAME-") and "scratchpad" in qtile.groups_map:
-            client.togroup("scratchpad", switch_group=False)
-            return
-        client.floating = True
-        scr = qtile.current_screen
-        if scr:
-            w_width = int(scr.width * 0.82)
-            w_height = int(scr.height * 0.85)
-            client.set_size_floating(w_width, w_height)
-            client.set_position_floating(
-                scr.x + (scr.width - w_width) // 2,
-                scr.y + (scr.height - w_height) // 2,
-            )
 
 
 # ---------- Colors ----------
