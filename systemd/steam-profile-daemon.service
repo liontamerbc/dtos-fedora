@@ -1,0 +1,18 @@
+[Unit]
+Description=Steam Profile RGB Auto-Detection Daemon
+After=openrgb.service network.target
+Wants=openrgb.service
+Conflicts=steam-game-rgb.service lighthouse-rgb.service
+
+[Service]
+Type=simple
+Environment="PYTHONUNBUFFERED=1"
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=/usr/bin/python3 /home/liontamer_bc/.local/bin/steam_profile_daemon.py
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

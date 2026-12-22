@@ -1,0 +1,32 @@
+{
+  "name": "Static Dread: The Lighthouse",
+  "appid": "3298940",
+  "binaries": [
+    "Static Dread.exe"
+  ],
+  "process_names": [
+    "static dread.exe",
+    "static dread"
+  ],
+  "theme": "Lighthouse Beacon Gold & Abyssal Storm Navy",
+  "ambient": {
+    "keyboard": "#142A46",
+    "ram_stick_0": "#FFB400",
+    "ram_stick_1": "#006EB4",
+    "motherboard": "#005078"
+  },
+  "key_overrides": {
+    "wasd": "#8CD7F0",
+    "interact": "#76D7C4",
+    "flashlight": "#FFE080",
+    "sprint": "#008CFF",
+    "crouch": "#004B6E",
+    "tab": "#E6A100",
+    "space": "#EBAF4B",
+    "esc": "#DC282D",
+    "special": {
+      "15": "#76D7C4"
+    }
+  },
+  "screen_sync": true
+}

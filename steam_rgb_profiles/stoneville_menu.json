@@ -1,0 +1,32 @@
+{
+  "name": "Stories to Tell - The Stoneville Incident (Main Menu)",
+  "appid": "4835250",
+  "binaries": [
+    "StoriesToTell.exe",
+    "StoriesToTell-Win64-Shipping.exe"
+  ],
+  "process_names": [
+    "storiestotell.exe",
+    "storiestotell-win64-shipping.exe",
+    "storiestotell"
+  ],
+  "theme": "Blood Red & Stark White Spooky Fog",
+  "ambient": {
+    "keyboard": "#14181C",
+    "ram_stick_0": "#FF0000",
+    "ram_stick_1": "#FFFFFF",
+    "motherboard": "#0A0C0E"
+  },
+  "key_overrides": {
+    "wasd": "#FFFFFF",
+    "esc": "#FF0000",
+    "special": {
+      "41": "#FF0000",
+      "63": "#FF0000",
+      "64": "#FF0000",
+      "65": "#FF0000",
+      "66": "#FF0000"
+    }
+  },
+  "screen_sync": true
+}

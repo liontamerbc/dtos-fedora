@@ -1,0 +1,32 @@
+{
+  "name": "Ultimate Theater Simulator",
+  "appid": "3810460",
+  "binaries": [
+    "UltimateTheaterSimulatorDemo.exe"
+  ],
+  "process_names": [
+    "ultimatetheatersimulatordemo.exe",
+    "ultimatetheatersimulatordemo"
+  ],
+  "theme": "Cinema Auditorium Red & Popcorn Gold",
+  "ambient": {
+    "keyboard": "#1F0202",
+    "ram_stick_0": "#B30000",
+    "ram_stick_1": "#FFD000",
+    "motherboard": "#380404"
+  },
+  "key_overrides": {
+    "wasd": "#FFFFFF",
+    "interact": "#FFD000",
+    "flashlight": "#F5F5F5",
+    "sprint": "#E50914",
+    "crouch": "#4D0000",
+    "tab": "#00E5FF",
+    "space": "#610B14",
+    "esc": "#00E676",
+    "special": {
+      "15": "#FFD000"
+    }
+  },
+  "screen_sync": true
+}

@@ -1,0 +1,32 @@
+{
+  "name": "GeoGuessr",
+  "appid": "3478870",
+  "binaries": [
+    "GeoGuessr.exe"
+  ],
+  "process_names": [
+    "geoguessr.exe",
+    "geoguessr"
+  ],
+  "theme": "Satellite Ocean Blue & Pin Red #EA4335",
+  "ambient": {
+    "keyboard": "#0D2C54",
+    "ram_stick_0": "#1E88E5",
+    "ram_stick_1": "#EA4335",
+    "motherboard": "#0A1D37"
+  },
+  "key_overrides": {
+    "wasd": "#EA4335",
+    "interact": "#FBBC05",
+    "flashlight": "#FFFFFF",
+    "sprint": "#4285F4",
+    "crouch": "#1E88E5",
+    "tab": "#4285F4",
+    "space": "#EA4335",
+    "esc": "#FFFFFF",
+    "special": {
+      "15": "#34A853"
+    }
+  },
+  "screen_sync": true
+}

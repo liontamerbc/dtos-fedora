@@ -1,0 +1,34 @@
+{
+  "name": "Rewind '99",
+  "appid": "4349450",
+  "binaries": [
+    "BusterBlockDemo.exe"
+  ],
+  "process_names": [
+    "busterblockdemo.exe",
+    "busterblockdemo"
+  ],
+  "theme": "90s VHS Cyan/Magenta",
+  "ambient": {
+    "keyboard": "#1C2434",
+    "ram_stick_0": "#002DAA",
+    "ram_stick_1": "#FFC800",
+    "motherboard": "#FF0080"
+  },
+  "key_overrides": {
+    "wasd": "#002DAA",
+    "interact": "#00E664",
+    "flashlight": "#FFC800",
+    "sprint": "#FF192D",
+    "crouch": "#002DAA",
+    "tab": "#FFC800",
+    "space": "#FFC800",
+    "esc": "#FF192D",
+    "special": {
+      "15": "#00E6FF",
+      "18": "#00E6FF",
+      "41": "#00E664"
+    }
+  },
+  "screen_sync": true
+}

@@ -1,0 +1,113 @@
+{
+  "name": "Tales of Fear - Episode Zero",
+  "appid": "4191350",
+  "binaries": [
+    "Tales of Fear - Episode Zero.exe",
+    "Tales of Fear.exe",
+    "Tales of Fear.x86_64",
+    "EpisodeZero.exe",
+    "TalesOfFear"
+  ],
+  "process_names": [
+    "Tales of Fear",
+    "Tales of Fear.x86_64",
+    "Tales of Fear.exe",
+    "EpisodeZero.exe",
+    "TalesOfFear",
+    "tales of fear - episode zero.exe"
+  ],
+  "theme": "Deep Victorian Mahogany / Shadow (#12090C) & Eerie Cyan Mist (#0A1A24)",
+  "ambient": {
+    "keyboard": "#12090C",
+    "ram_stick_0": "#0A1A24",
+    "ram_stick_1": "#0A1A24",
+    "motherboard": "#0A1A24"
+  },
+  "breathing": {
+    "enabled": true,
+    "frequency": 0.5,
+    "depth": 0.35
+  },
+  "key_overrides": {
+    "wasd": "#555550",
+    "sprint": "#EBAF4B",
+    "tab": "#00D2D3",
+    "interact": "#FF9F1A",
+    "flashlight": "#FFFFFF",
+    "esc": "#8B0000",
+    "special": {
+      "1": "#1E1E22",
+      "2": "#1E1E22",
+      "3": "#1E1E22",
+      "4": "#1E1E22",
+      "5": "#1E1E22"
+    }
+  },
+  "events_spec": {
+    "flashlight": {
+      "active": "#FFFFFF",
+      "faint": "#252528",
+      "ram_boost": "#18384C"
+    },
+    "collectibles": {
+      "active_color": "#FFB703",
+      "standby_color": "#1E1E22",
+      "keys": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "key_items": {
+      "usb": {
+        "keys": [
+          22,
+          32
+        ],
+        "color": "#00E5FF"
+      }
+    },
+    "reading_mode": {
+      "keyboard": "#FAF0CA",
+      "space": "#FF9F1A",
+      "esc": "#8B0000",
+      "dim_factor": 0.1
+    },
+    "creature_alert": {
+      "perimeter_color": "#9900FF",
+      "decay_ms": 350
+    },
+    "server_lockdown": {
+      "ram_mobo_strobe": [
+        "#FF0000",
+        "#00E5FF"
+      ]
+    },
+    "jumpscare": {
+      "flash_sequence": [
+        "#FFFFFF",
+        "#DC282D"
+      ],
+      "decay_seconds": 1.2
+    },
+    "verdict_phase": {
+      "truth_keys": [
+        1,
+        15,
+        29,
+        44
+      ],
+      "truth_color": "#2EC4B6",
+      "tale_keys": [
+        10,
+        24,
+        37,
+        53
+      ],
+      "tale_color": "#7209B7"
+    }
+  },
+  "screen_sync": true
+}

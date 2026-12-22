@@ -1,0 +1,30 @@
+{
+  "name": "Stories to Tell - The Stoneville Incident",
+  "appid": "",
+  "binaries": [],
+  "process_names": [],
+  "theme": "Found Footage Camcorder REC Dot & VHS Phosphor Night Vision",
+  "ambient": {
+    "keyboard": "#0A121A",
+    "ram_stick_0": "#FF0000",
+    "ram_stick_1": "#00E575",
+    "motherboard": "#060B14"
+  },
+  "key_overrides": {
+    "wasd": "#FFFFFF",
+    "interact": "#FFB703",
+    "flashlight": "#00E575",
+    "sprint": "#FF2A2A",
+    "tab": "#00FF88",
+    "space": "#2E3842",
+    "esc": "#DC2626",
+    "special": {
+      "1": "#00E575",
+      "2": "#00E575",
+      "3": "#00E575",
+      "4": "#00E575",
+      "13": "#FF0000"
+    }
+  },
+  "screen_sync": true
+}

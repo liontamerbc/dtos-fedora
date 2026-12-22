@@ -1,0 +1,33 @@
+{
+  "name": "PRAGMATA",
+  "appid": "4003800",
+  "binaries": [
+    "PRAGMATA_SKETCHBOOK.exe"
+  ],
+  "process_names": [
+    "pragmata_sketchbook.exe",
+    "pragmata_sketchbook"
+  ],
+  "theme": "Lunar High-Tech White/Cyan",
+  "ambient": {
+    "keyboard": "#0F141C",
+    "ram_stick_0": "#FFFFFF",
+    "ram_stick_1": "#00E5FF",
+    "motherboard": "#0A2240"
+  },
+  "key_overrides": {
+    "wasd": "#FFFFFF",
+    "interact": "#00E5FF",
+    "flashlight": "#FFAA00",
+    "sprint": "#40C4FF",
+    "crouch": "#37474F",
+    "tab": "#00E5FF",
+    "space": "#FFFFFF",
+    "esc": "#FF3D00",
+    "special": {
+      "15": "#00E5FF",
+      "18": "#FFAA00"
+    }
+  },
+  "screen_sync": true
+}

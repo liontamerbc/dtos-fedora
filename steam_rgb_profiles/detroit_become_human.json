@@ -1,0 +1,33 @@
+{
+  "name": "Detroit: Become Human",
+  "appid": "1224230",
+  "screen_sync": true,
+  "binaries": [
+    "DetroitBecomeHuman.exe"
+  ],
+  "process_names": [
+    "detroitbecomehuman.exe",
+    "detroitbecomehuman"
+  ],
+  "theme": "Cyber Android Blue #00A8FF & Choice Amber",
+  "ambient": {
+    "keyboard": "#143D73",
+    "ram_stick_0": "#00A8FF",
+    "ram_stick_1": "#FFAA00",
+    "motherboard": "#0080FF"
+  },
+  "key_overrides": {
+    "wasd": "#00A8FF",
+    "interact": "#00FFFF",
+    "flashlight": "#E0F7FA",
+    "sprint": "#FF9100",
+    "crouch": "#7C4DFF",
+    "tab": "#40C4FF",
+    "space": "#FFAA00",
+    "esc": "#FF1744",
+    "special": {
+      "15": "#FFAA00",
+      "18": "#FFAA00"
+    }
+  }
+}
