@@ -579,6 +579,32 @@ def _has_steam_game_env(client):
         return False
 
 
+def _hide_steam_windows():
+    if "scratchpad" not in qtile.groups_map:
+        return
+    for grp in list(qtile.groups):
+        if grp.name == "scratchpad":
+            continue
+        for w in list(grp.windows):
+            if _is_steam_window(w):
+                w.togroup("scratchpad", switch_group=False)
+
+
+@hook.subscribe.setgroup
+@hook.subscribe.current_screen_change
+def hide_steam_on_switch():
+    current_grp = qtile.current_group
+    if not current_grp:
+        return
+    for grp in list(qtile.groups):
+        if grp.name == "scratchpad":
+            continue
+        if grp.name.startswith("GAME-") or grp != current_grp:
+            for w in list(grp.windows):
+                if _is_steam_window(w):
+                    w.togroup("scratchpad", switch_group=False)
+
+
 @hook.subscribe.client_new
 def route_steam_windows(client):
     wm_classes = [c.lower() for c in (client.get_wm_class() or [])]
@@ -590,10 +616,15 @@ def route_steam_windows(client):
     ) or (not is_steam_client and _has_steam_game_env(client))
 
     if is_steam_game:
+        _hide_steam_windows()
         target = group_name("GAME", screen_index)
         if target in qtile.groups_map:
             client.togroup(target, switch_group=True)
     elif is_steam_client:
+        current_grp = qtile.current_group
+        if current_grp and current_grp.name.startswith("GAME-") and "scratchpad" in qtile.groups_map:
+            client.togroup("scratchpad", switch_group=False)
+            return
         client.floating = True
         scr = qtile.current_screen
         if scr:
