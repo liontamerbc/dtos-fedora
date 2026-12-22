@@ -10,6 +10,7 @@ os.environ["PATH"] = os.pathsep.join([
     os.environ.get("PATH", ""),
     os.path.expanduser("~/.local/bin"),
 ])
+os.environ["SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS"] = "0"
 
 from libqtile import qtile, layout, bar, widget, hook
 from libqtile.config import Click, Drag, Group, KeyChord, Key, Match, Screen
@@ -518,6 +519,23 @@ def _has_steam_game_env(client):
         return b"SteamAppId=" in env_data or b"SteamGameId=" in env_data
     except Exception:
         return False
+
+
+def _unminimize_visible_games():
+    for scr in qtile.screens:
+        grp = scr.group
+        if grp and grp.name.startswith("GAME-"):
+            for w in list(grp.windows):
+                if w.minimized:
+                    w.minimized = False
+
+
+@hook.subscribe.current_screen_change
+@hook.subscribe.setgroup
+@hook.subscribe.focus_change
+def keep_games_unminimized():
+    _unminimize_visible_games()
+    qtile.call_later(0.15, _unminimize_visible_games)
 
 
 @hook.subscribe.client_new
