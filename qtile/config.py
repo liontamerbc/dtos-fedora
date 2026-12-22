@@ -777,7 +777,6 @@ def init_widgets_list(visible_groups, include_systray=True):
             highlight_color=colors[1],
             highlight_method="line",
             visible_groups=visible_groups,
-            hide_unused=True,
             this_current_screen_border=colors[6],
             this_screen_border=colors[4],
             other_current_screen_border=colors[6],
