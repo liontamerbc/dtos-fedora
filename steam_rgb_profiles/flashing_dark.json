@@ -1,0 +1,32 @@
+{
+  "name": "Flashing Dark",
+  "appid": "3020400",
+  "binaries": [
+    "Flashing Dark.exe"
+  ],
+  "process_names": [
+    "flashing dark.exe",
+    "flashing dark"
+  ],
+  "theme": "Pitch Black & Blazing Torch White",
+  "ambient": {
+    "keyboard": "#040406",
+    "ram_stick_0": "#08080C",
+    "ram_stick_1": "#FFFFFF",
+    "motherboard": "#060608"
+  },
+  "key_overrides": {
+    "wasd": "#FFFFFF",
+    "interact": "#FFEA00",
+    "flashlight": "#FFFFFF",
+    "sprint": "#D50000",
+    "crouch": "#424242",
+    "tab": "#76FF03",
+    "space": "#F5F5F5",
+    "esc": "#DC282D",
+    "special": {
+      "15": "#FFEA00"
+    }
+  },
+  "screen_sync": true
+}

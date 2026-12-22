@@ -1,0 +1,14 @@
+{
+  "name": "Pantone 7548 C",
+  "appid": null,
+  "binaries": [],
+  "process_names": [],
+  "theme": "Pantone 7548 C (Solid Static Gold #FFC600)",
+  "ambient": {
+    "keyboard": "#FFC600",
+    "ram_stick_0": "#FFC600",
+    "ram_stick_1": "#FFC600",
+    "motherboard": "#FFC600"
+  },
+  "key_overrides": {}
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Stories to Tell - Downhill Cemetery",
+  "appid": "2902760",
+  "binaries": [
+    "BrownWoodForest.exe",
+    "StoriesToTell.exe"
+  ],
+  "process_names": [
+    "brownwoodforest.exe",
+    "storiestotell.exe"
+  ],
+  "theme": "Decay Fog & Rustic Horror",
+  "ambient": {
+    "keyboard": "#121815",
+    "ram_stick_0": "#2E3830",
+    "ram_stick_1": "#8A1010",
+    "motherboard": "#1C120C"
+  },
+  "key_overrides": {
+    "wasd": "#D0D5CC",
+    "interact": "#D4881E",
+    "flashlight": "#F4C46A",
+    "sprint": "#DC143C",
+    "crouch": "#5A1A1A",
+    "tab": "#C2A676",
+    "space": "#485A52",
+    "esc": "#9E1A1A",
+    "special": {
+      "15": "#C2A676"
+    }
+  },
+  "screen_sync": true
+}

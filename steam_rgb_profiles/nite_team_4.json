@@ -1,0 +1,36 @@
+{
+  "name": "NITE Team 4",
+  "appid": "862090",
+  "binaries": [
+    "nt4.x86_64",
+    "nt4",
+    "NiteTeam4.exe"
+  ],
+  "process_names": [
+    "nt4.x86_64",
+    "nt4",
+    "niteteam4.exe",
+    "niteteam4"
+  ],
+  "theme": "Cyber Terminal Terminal Green #00FF66",
+  "ambient": {
+    "keyboard": "#020D05",
+    "ram_stick_0": "#00FF66",
+    "ram_stick_1": "#00CC44",
+    "motherboard": "#004411"
+  },
+  "key_overrides": {
+    "wasd": "#00FF66",
+    "interact": "#00E5FF",
+    "flashlight": "#39FF14",
+    "sprint": "#00FF66",
+    "crouch": "#009933",
+    "tab": "#FFB300",
+    "space": "#009933",
+    "esc": "#FF1744",
+    "special": {
+      "41": "#39FF14"
+    }
+  },
+  "screen_sync": true
+}

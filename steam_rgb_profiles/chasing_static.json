@@ -1,0 +1,35 @@
+{
+  "name": "Chasing Static",
+  "appid": "1568160",
+  "binaries": [
+    "Chasing Static Demo.exe",
+    "Chasing Static.exe"
+  ],
+  "process_names": [
+    "chasing static demo.exe",
+    "chasing static.exe",
+    "chasing static"
+  ],
+  "theme": "CRT Static & Audio Amber",
+  "ambient": {
+    "keyboard": "#141923",
+    "ram_stick_0": "#FF9900",
+    "ram_stick_1": "#385068",
+    "motherboard": "#8C4B00"
+  },
+  "key_overrides": {
+    "wasd": "#FFAA00",
+    "interact": "#00E676",
+    "flashlight": "#FFE090",
+    "sprint": "#FF3333",
+    "crouch": "#D47A00",
+    "tab": "#FFC600",
+    "space": "#E68000",
+    "esc": "#DC282D",
+    "special": {
+      "15": "#00E5FF",
+      "18": "#FFAA00"
+    }
+  },
+  "screen_sync": true
+}

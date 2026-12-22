@@ -1,0 +1,33 @@
+{
+  "name": "Retro Rewind",
+  "appid": "3858710",
+  "binaries": [
+    "RetroRewind.exe"
+  ],
+  "process_names": [
+    "retrorewind.exe",
+    "retrorewind"
+  ],
+  "theme": "Synthwave Neon Purple #2B0938 & Hot Magenta",
+  "ambient": {
+    "keyboard": "#2B0938",
+    "ram_stick_0": "#FF007F",
+    "ram_stick_1": "#00F0FF",
+    "motherboard": "#4A0E4E"
+  },
+  "key_overrides": {
+    "wasd": "#FF007F",
+    "interact": "#00F0FF",
+    "flashlight": "#FFD700",
+    "sprint": "#FF1493",
+    "crouch": "#9B5DE5",
+    "tab": "#FF8C00",
+    "space": "#00F0FF",
+    "esc": "#FF0033",
+    "special": {
+      "15": "#00F0FF",
+      "18": "#FF007F"
+    }
+  },
+  "screen_sync": true
+}
