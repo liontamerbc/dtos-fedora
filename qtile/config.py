@@ -510,10 +510,18 @@ for index, base in enumerate(BASE_GROUPS, start=1):
             desc=f"Move window to {base} on current monitor"),
     ])
 
+def _is_steam_window(win):
+    try:
+        wm_classes = win.get_wm_class() or []
+    except Exception:
+        return False
+    return any(c.lower() in ("steam", "steamwebhelper") for c in wm_classes)
+
+
 def toggle_steam(qtile):
     steam_wins = [
-        w for w in qtile.windows_map.values()
-        if any(c.lower() in ("steam", "steamwebhelper") for c in (w.get_wm_class() or []))
+        w for grp in qtile.groups for w in grp.windows
+        if _is_steam_window(w)
     ]
     if not steam_wins:
         qtile.spawn("steam")
