@@ -510,8 +510,39 @@ for index, base in enumerate(BASE_GROUPS, start=1):
             desc=f"Move window to {base} on current monitor"),
     ])
 
+def toggle_steam(qtile):
+    steam_wins = [
+        w for w in qtile.windows_map.values()
+        if any(c.lower() in ("steam", "steamwebhelper") for c in (w.get_wm_class() or []))
+    ]
+    if not steam_wins:
+        qtile.spawn("steam")
+        return
+
+    current = qtile.current_group
+    on_current = [w for w in steam_wins if w.group == current]
+    if on_current:
+        for w in on_current:
+            if "scratchpad" in qtile.groups_map:
+                w.togroup("scratchpad", switch_group=False)
+    else:
+        win = steam_wins[0]
+        win.togroup(current.name, switch_group=False)
+        win.floating = True
+        scr = qtile.current_screen
+        w_width = int(scr.width * 0.82)
+        w_height = int(scr.height * 0.85)
+        win.set_size_floating(w_width, w_height)
+        win.set_position_floating(
+            scr.x + (scr.width - w_width) // 2,
+            scr.y + (scr.height - w_height) // 2,
+        )
+        win.bring_to_front()
+        win.focus(warp=True)
+
+
 keys.append(
-    Key([mod], "g", lazy.group["scratchpad"].dropdown_toggle("steam"), desc="Toggle Steam dropdown")
+    Key([mod], "g", lazy.function(toggle_steam), desc="Toggle Steam window")
 )
 
 
@@ -555,8 +586,16 @@ def route_steam_windows(client):
         if target in qtile.groups_map:
             client.togroup(target, switch_group=True)
     elif is_steam_client:
-        if "scratchpad" in qtile.groups_map and (not client.group or client.group.name != "scratchpad"):
-            client.togroup("scratchpad", switch_group=False)
+        client.floating = True
+        scr = qtile.current_screen
+        if scr:
+            w_width = int(scr.width * 0.82)
+            w_height = int(scr.height * 0.85)
+            client.set_size_floating(w_width, w_height)
+            client.set_position_floating(
+                scr.x + (scr.width - w_width) // 2,
+                scr.y + (scr.height - w_height) // 2,
+            )
 
 
 # ---------- Colors ----------
