@@ -12,7 +12,7 @@ os.environ["PATH"] = os.pathsep.join([
 ])
 
 from libqtile import qtile, layout, bar, widget, hook
-from libqtile.config import Click, Drag, Group, KeyChord, Key, Match, Screen
+from libqtile.config import Click, Drag, DropDown, Group, KeyChord, Key, Match, ScratchPad, Screen
 from libqtile.lazy import lazy
 from libqtile.log_utils import logger
 from typing import List  # noqa: F401
@@ -150,7 +150,7 @@ def total_updates_count():
     return str(repo + aur)
 
 # Workspace helpers: per-screen group names and focus helpers
-BASE_GROUPS = ["DEV", "WWW", "SYS", "DOC", "VBOX", "CHAT", "MUS", "VID", "STEAM", "GAME", "GFX"]
+BASE_GROUPS = ["DEV", "WWW", "SYS", "DOC", "VBOX", "CHAT", "MUS", "VID", "GAME", "GFX"]
 # Use letter tags to keep group names unique per screen without showing numbers.
 SCREEN_TAGS = ["A", "B"]  # Extend if you add more monitors
 NUM_SCREENS = len(SCREEN_TAGS)
@@ -468,7 +468,7 @@ def build_screen_groups(screen_index):
         Group(
             name=group_name(base, screen_index),
             label=base,
-            layout="floating" if base == "GFX" else "bsp",
+            layout="max" if base == "GAME" else ("floating" if base == "GFX" else "bsp"),
         )
         for base in BASE_GROUPS
     ]
@@ -476,6 +476,22 @@ def build_screen_groups(screen_index):
 
 screen_groups = {index: build_screen_groups(index) for index in range(NUM_SCREENS)}
 groups = [grp for screen_list in screen_groups.values() for grp in screen_list]
+groups.append(
+    ScratchPad(
+        "scratchpad",
+        [
+            DropDown(
+                "steam",
+                "steam",
+                width=0.82,
+                height=0.85,
+                x=0.09,
+                y=0.075,
+                on_focus_lost_hide=False,
+            )
+        ],
+    )
+)
 
 # Use custom bindings below instead of simple_key_binder to keep groups pinned per screen
 dgroups_key_binder = None
@@ -494,6 +510,10 @@ for index, base in enumerate(BASE_GROUPS, start=1):
             desc=f"Move window to {base} on current monitor"),
     ])
 
+keys.append(
+    Key([mod], "g", lazy.group["scratchpad"].dropdown_toggle("steam"), desc="Toggle Steam dropdown")
+)
+
 
 # After restart, force BSP as the default layout (GFX stays floating)
 @hook.subscribe.startup_complete
@@ -502,6 +522,8 @@ def set_default_layouts():
         base = grp.name.split("-")[0]
         if base == "GFX":
             grp.setlayout("floating")
+        elif base == "GAME":
+            grp.setlayout("max")
         else:
             grp.setlayout("bsp")
 
@@ -533,9 +555,8 @@ def route_steam_windows(client):
         if target in qtile.groups_map:
             client.togroup(target, switch_group=True)
     elif is_steam_client:
-        target = group_name("STEAM", screen_index)
-        if target in qtile.groups_map:
-            client.togroup(target, switch_group=True)
+        if "scratchpad" in qtile.groups_map and (not client.group or client.group.name != "scratchpad"):
+            client.togroup("scratchpad", switch_group=False)
 
 
 # ---------- Colors ----------
@@ -756,6 +777,7 @@ def init_widgets_list(visible_groups, include_systray=True):
             highlight_color=colors[1],
             highlight_method="line",
             visible_groups=visible_groups,
+            hide_unused=True,
             this_current_screen_border=colors[6],
             this_screen_border=colors[4],
             other_current_screen_border=colors[6],
