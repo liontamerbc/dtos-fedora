@@ -1,0 +1,64 @@
+{
+  "name": "Police Chief Simulator",
+  "appid": "2938460",
+  "binaries": [
+    "PoliceChiefSimulator-Win64-Shipping.exe",
+    "PoliceChiefSimulator.exe",
+    "Police Chief Simulator.exe",
+    "ProjectPraesidium.exe"
+  ],
+  "process_names": [
+    "policechiefsimulator-win64-shipping.exe",
+    "policechiefsimulator-win64-shipping",
+    "policechiefsimulator.exe",
+    "policechiefsimulator",
+    "police chief simulator.exe",
+    "projectpraesidium.exe",
+    "projectpraesidium"
+  ],
+  "theme": "Metro PD Dispatch (Cruiser Red/Blue with Night Patrol Ambient)",
+  "ambient": {
+    "keyboard": "#050510",
+    "ram_stick_0": "#FF0000",
+    "ram_stick_1": "#0000FF",
+    "motherboard": "#FFFFFF"
+  },
+  "breathing": {
+    "enabled": true,
+    "frequency": 0.4,
+    "depth": 0.45
+  },
+  "key_overrides": {
+    "wasd": "#FFFFFF",
+    "interact": "#FFCC00",
+    "flashlight": "#FFFFFF",
+    "sprint": "#0000FF",
+    "crouch": "#FF0000",
+    "tab": "#FFCC00",
+    "esc": "#FF0000",
+    "special": {
+      "1": "#FF0000",
+      "2": "#0000FF",
+      "3": "#FF0000",
+      "4": "#0000FF",
+      "5": "#FF0000",
+      "6": "#0000FF",
+      "7": "#FF0000",
+      "8": "#0000FF",
+      "9": "#FF0000",
+      "10": "#0000FF",
+      "11": "#FF0000",
+      "12": "#0000FF",
+      "13": "#FFFFFF",
+      "15": "#00E650",
+      "18": "#FF0000",
+      "49": "#FFCC00",
+      "50": "#FFCC00",
+      "53": "#FF0000",
+      "54": "#0000FF",
+      "55": "#FF0000",
+      "56": "#0000FF"
+    }
+  },
+  "screen_sync": true
+}

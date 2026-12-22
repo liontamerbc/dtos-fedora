@@ -1,0 +1,33 @@
+{
+  "name": "Stories to Tell - Run Away",
+  "appid": "2779680",
+  "binaries": [
+    "BrownWoodForest.exe",
+    "StoriesToTell.exe"
+  ],
+  "process_names": [
+    "brownwoodforest.exe",
+    "storiestotell.exe"
+  ],
+  "theme": "Panic Crimson & Dark Forest",
+  "ambient": {
+    "keyboard": "#08120A",
+    "ram_stick_0": "#0E2814",
+    "ram_stick_1": "#D31027",
+    "motherboard": "#0C160E"
+  },
+  "key_overrides": {
+    "wasd": "#E8EFE6",
+    "interact": "#FF7300",
+    "flashlight": "#FFFFFF",
+    "sprint": "#EA1828",
+    "crouch": "#2E472B",
+    "tab": "#FFB300",
+    "space": "#5C4033",
+    "esc": "#FF0000",
+    "special": {
+      "15": "#FF7300"
+    }
+  },
+  "screen_sync": true
+}

@@ -1,0 +1,34 @@
+{
+  "name": "PowerWash Simulator",
+  "appid": "2633700",
+  "binaries": [
+    "PowerWashSimulator.exe",
+    "PowerWash Simulator 2 Demo.exe"
+  ],
+  "process_names": [
+    "powerwashsimulator.exe",
+    "powerwash simulator 2 demo.exe",
+    "powerwashsimulator"
+  ],
+  "theme": "High Pressure Hydro Aqua #00E5FF & Nozzle Yellow",
+  "ambient": {
+    "keyboard": "#082032",
+    "ram_stick_0": "#00E5FF",
+    "ram_stick_1": "#FFD600",
+    "motherboard": "#007799"
+  },
+  "key_overrides": {
+    "wasd": "#00E5FF",
+    "interact": "#FFD600",
+    "flashlight": "#FF6D00",
+    "sprint": "#18FFFF",
+    "crouch": "#0091EA",
+    "tab": "#FFD700",
+    "space": "#80D8FF",
+    "esc": "#FFFFFF",
+    "special": {
+      "18": "#F0FFFF"
+    }
+  },
+  "screen_sync": true
+}

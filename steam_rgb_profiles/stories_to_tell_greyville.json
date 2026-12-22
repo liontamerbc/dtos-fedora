@@ -1,0 +1,31 @@
+{
+  "name": "Stories to Tell - Greyville Stay",
+  "appid": "3240540",
+  "binaries": [
+    "StoriesToTell.exe"
+  ],
+  "process_names": [
+    "storiestotell.exe"
+  ],
+  "theme": "Cold Mist & Flashlight Beam",
+  "ambient": {
+    "keyboard": "#0E171D",
+    "ram_stick_0": "#3A5060",
+    "ram_stick_1": "#F0F8FF",
+    "motherboard": "#081018"
+  },
+  "key_overrides": {
+    "wasd": "#E0F7FA",
+    "interact": "#FFC107",
+    "flashlight": "#FFFFFF",
+    "sprint": "#D32F2F",
+    "crouch": "#263238",
+    "tab": "#FFF8E1",
+    "space": "#80DEEA",
+    "esc": "#C62828",
+    "special": {
+      "15": "#FFC107"
+    }
+  },
+  "screen_sync": true
+}

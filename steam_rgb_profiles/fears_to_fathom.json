@@ -1,0 +1,39 @@
+{
+  "name": "Fears to Fathom",
+  "appid": "1671340",
+  "binaries": [
+    "Fears To Fathom.exe"
+  ],
+  "process_names": [
+    "fears to fathom.exe",
+    "fears to fathom"
+  ],
+  "theme": "Domestic Shadow & Intruder Warning",
+  "ambient": {
+    "keyboard": "#182032",
+    "ram_stick_0": "#00E5FF",
+    "ram_stick_1": "#FF1423",
+    "motherboard": "#190A2D"
+  },
+  "breathing": {
+    "enabled": true,
+    "frequency": 0.55,
+    "depth": 0.3
+  },
+  "key_overrides": {
+    "wasd": "#F5FAFF",
+    "interact": "#FF8C00",
+    "flashlight": "#FFB428",
+    "sprint": "#FF1423",
+    "crouch": "#301C4B",
+    "tab": "#00E5FF",
+    "space": "#FFB428",
+    "esc": "#FF1423",
+    "special": {
+      "15": "#00E5FF",
+      "18": "#FF8C00",
+      "41": "#00E5FF"
+    }
+  },
+  "screen_sync": true
+}

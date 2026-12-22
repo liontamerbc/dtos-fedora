@@ -1,0 +1,33 @@
+{
+  "name": "DETECTIVE - Rainy Night",
+  "appid": "3406080",
+  "binaries": [
+    "Rainy_Night.exe"
+  ],
+  "process_names": [
+    "rainy_night.exe",
+    "rainy_night"
+  ],
+  "theme": "Noir Slate & Rain Cyan Ripples",
+  "ambient": {
+    "keyboard": "#0B1218",
+    "ram_stick_0": "#183448",
+    "ram_stick_1": "#00A2C7",
+    "motherboard": "#081622"
+  },
+  "key_overrides": {
+    "wasd": "#4DEEEA",
+    "interact": "#FFB300",
+    "flashlight": "#F0F8FF",
+    "sprint": "#E53935",
+    "crouch": "#007A99",
+    "tab": "#D4A373",
+    "space": "#00BCD4",
+    "esc": "#FF1744",
+    "special": {
+      "15": "#4DEEEA",
+      "18": "#FFB300"
+    }
+  },
+  "screen_sync": true
+}

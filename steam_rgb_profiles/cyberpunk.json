@@ -1,0 +1,51 @@
+{
+  "name": "Cyberpunk 2077",
+  "appid": "1091500",
+  "binaries": [
+    "Cyberpunk2077.exe",
+    "REDprelauncher.exe"
+  ],
+  "process_names": [
+    "cyberpunk2077.exe",
+    "cyberpunk2077",
+    "redprelauncher.exe"
+  ],
+  "theme": "Night City Neon Yellow (#FCEE0A) and Arasaka Red (#FF003C)",
+  "ambient": {
+    "keyboard": "#FCEE0A",
+    "ram_stick_0": "#FCEE0A",
+    "ram_stick_1": "#FF003C",
+    "motherboard": "#00F0FF"
+  },
+  "key_overrides": {
+    "wasd": "#FF003C",
+    "interact": "#00F0FF",
+    "flashlight": "#FF003C",
+    "sprint": "#FF003C",
+    "crouch": "#FF003C",
+    "tab": "#00F0FF",
+    "space": "#FF003C",
+    "esc": "#FF003C",
+    "special": {
+      "1": "#00F0FF",
+      "2": "#00F0FF",
+      "3": "#00F0FF",
+      "4": "#00F0FF",
+      "5": "#FCEE0A",
+      "6": "#FCEE0A",
+      "7": "#FCEE0A",
+      "8": "#FCEE0A",
+      "9": "#FF003C",
+      "10": "#FF003C",
+      "11": "#FF003C",
+      "12": "#FF003C",
+      "13": "#FF003C",
+      "15": "#00F0FF",
+      "28": "#D600FF",
+      "47": "#00F0FF",
+      "56": "#D600FF",
+      "57": "#00F0FF"
+    }
+  },
+  "screen_sync": true
+}

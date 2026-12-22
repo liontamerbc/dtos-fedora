@@ -1,0 +1,35 @@
+{
+  "name": "MECCHA CHAMELEON",
+  "appid": "4704690",
+  "binaries": [
+    "PenguinHotel.exe"
+  ],
+  "process_names": [
+    "penguinhotel.exe",
+    "penguinhotel",
+    "mecchachameleon.exe"
+  ],
+  "theme": "Dynamic Morphing Chromatic Waves",
+  "ambient": {
+    "keyboard": "#00E5FF",
+    "ram_stick_0": "#00FF66",
+    "ram_stick_1": "#9B5DE5",
+    "motherboard": "#00E5FF"
+  },
+  "key_overrides": {
+    "wasd": "#00FF66",
+    "interact": "#00E5FF",
+    "flashlight": "#FFD700",
+    "sprint": "#9B5DE5",
+    "crouch": "#FF0080",
+    "tab": "#FF7800",
+    "space": "#9B5DE5",
+    "esc": "#FF0080",
+    "special": {
+      "15": "#00E5FF",
+      "18": "#FF0080",
+      "46": "#00E5FF"
+    }
+  },
+  "screen_sync": true
+}

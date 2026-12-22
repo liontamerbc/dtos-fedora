@@ -1,0 +1,32 @@
+{
+  "name": "There Are No Ghosts at the Grand",
+  "appid": "3992630",
+  "binaries": [
+    "ThereAreNoGhostsAtTheGrand.exe"
+  ],
+  "process_names": [
+    "therearenoghostsatthegrand.exe",
+    "therearenoghostsatthegrand"
+  ],
+  "theme": "Art Deco Brass Gold #E5B869 & Velvet Burgundy #2D0A14",
+  "ambient": {
+    "keyboard": "#2D0A14",
+    "ram_stick_0": "#E5B869",
+    "ram_stick_1": "#5E1224",
+    "motherboard": "#1F080D"
+  },
+  "key_overrides": {
+    "wasd": "#E5B869",
+    "interact": "#FFD54F",
+    "flashlight": "#FFE082",
+    "sprint": "#B71C1C",
+    "crouch": "#4A148C",
+    "tab": "#FFF3E0",
+    "space": "#D4AF37",
+    "esc": "#880E4F",
+    "special": {
+      "15": "#E5B869"
+    }
+  },
+  "screen_sync": true
+}
