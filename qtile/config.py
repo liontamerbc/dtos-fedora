@@ -150,7 +150,7 @@ def total_updates_count():
     return str(repo + aur)
 
 # Workspace helpers: per-screen group names and focus helpers
-BASE_GROUPS = ["DEV", "WWW", "SYS", "DOC", "VBOX", "CHAT", "MUS", "VID", "GFX"]
+BASE_GROUPS = ["DEV", "WWW", "SYS", "DOC", "VBOX", "CHAT", "MUS", "VID", "STEAM", "GAME", "GFX"]
 # Use letter tags to keep group names unique per screen without showing numbers.
 SCREEN_TAGS = ["A", "B"]  # Extend if you add more monitors
 NUM_SCREENS = len(SCREEN_TAGS)
@@ -482,11 +482,14 @@ dgroups_key_binder = None
 
 # Group keybindings: mod+number follows the currently focused monitor
 for index, base in enumerate(BASE_GROUPS, start=1):
+    if index > 10:
+        break
+    key_name = "0" if index == 10 else str(index)
     keys.extend([
-        Key([mod], str(index),
+        Key([mod], key_name,
             lazy.function(focus_group_on_screen(base)),
             desc=f"Focus {base} on current monitor"),
-        Key([mod, "shift"], str(index),
+        Key([mod, "shift"], key_name,
             lazy.function(move_window_to_group(base)),
             desc=f"Move window to {base} on current monitor"),
     ])
@@ -501,6 +504,38 @@ def set_default_layouts():
             grp.setlayout("floating")
         else:
             grp.setlayout("bsp")
+
+
+def _has_steam_game_env(client):
+    try:
+        pid = client.get_pid()
+        if not pid:
+            return False
+        with open(f"/proc/{pid}/environ", "rb") as env_file:
+            env_data = env_file.read()
+        return b"SteamAppId=" in env_data or b"SteamGameId=" in env_data
+    except Exception:
+        return False
+
+
+@hook.subscribe.client_new
+def route_steam_windows(client):
+    wm_classes = [c.lower() for c in (client.get_wm_class() or [])]
+    screen_index = qtile.current_screen.index if qtile.current_screen else 0
+
+    is_steam_client = any(c in ("steam", "steamwebhelper") for c in wm_classes)
+    is_steam_game = any(
+        c.startswith("steam_app_") or c == "gamescope" for c in wm_classes
+    ) or (not is_steam_client and _has_steam_game_env(client))
+
+    if is_steam_game:
+        target = group_name("GAME", screen_index)
+        if target in qtile.groups_map:
+            client.togroup(target, switch_group=True)
+    elif is_steam_client:
+        target = group_name("STEAM", screen_index)
+        if target in qtile.groups_map:
+            client.togroup(target, switch_group=True)
 
 
 # ---------- Colors ----------
