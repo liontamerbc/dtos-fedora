@@ -8,7 +8,7 @@ Conflicts=steam-game-rgb.service lighthouse-rgb.service
 Type=simple
 Environment="PYTHONUNBUFFERED=1"
 ExecStartPre=/usr/bin/sleep 2
-ExecStart=/usr/bin/python3 /home/liontamer_bc/.local/bin/steam_profile_daemon.py
+ExecStart=/usr/bin/python3 %h/.local/bin/steam_profile_daemon.py
 Restart=always
 RestartSec=3
 StandardOutput=journal

@@ -1,0 +1,34 @@
+{
+  "name": "Beyond: Two Souls",
+  "appid": "960990",
+  "screen_sync": true,
+  "binaries": [
+    "BeyondTwoSouls_Steam.exe"
+  ],
+  "process_names": [
+    "beyondtwosouls_steam.exe",
+    "beyondtwosouls_steam",
+    "beyondtwosouls.exe"
+  ],
+  "theme": "Aiden Spectral Cyan & Infraworld Violet",
+  "ambient": {
+    "keyboard": "#0B1E33",
+    "ram_stick_0": "#00E5FF",
+    "ram_stick_1": "#8E44AD",
+    "motherboard": "#1A0B2E"
+  },
+  "key_overrides": {
+    "wasd": "#00E5FF",
+    "interact": "#B388FF",
+    "flashlight": "#E0F7FA",
+    "sprint": "#FF6E40",
+    "crouch": "#7C4DFF",
+    "tab": "#40C4FF",
+    "space": "#00E5FF",
+    "esc": "#FF1744",
+    "special": {
+      "15": "#00E5FF",
+      "18": "#B388FF"
+    }
+  }
+}

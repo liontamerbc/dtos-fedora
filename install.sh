@@ -12,7 +12,7 @@
 #  Inspired by Derek Taylor / DistroTube style
 #
 # This script assumes:
-#   - Arch-based distro with pacman
+#   - Fedora-based distro with dnf
 # shellcheck disable=SC2016
 #   - You are *not* root
 #   - The following exist in this folder:

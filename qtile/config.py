@@ -96,18 +96,30 @@ def window_to_next_group(qtile):
         qtile.current_window.togroup(qtile.groups[i + 1].name)
 
 
+def _move_window_to_screen(qtile, target_idx):
+    win = qtile.current_window
+    if not win or not (0 <= target_idx < len(qtile.screens)):
+        return
+    base = qtile.current_group.name.split("-")[0]
+    target_group = group_name(base, target_idx)
+    if target_group in qtile.groups_map:
+        win.togroup(target_group)
+        qtile.groups_map[target_group].toscreen(target_idx)
+        return
+    group = qtile.screens[target_idx].group.name
+    win.togroup(group)
+
+
 def window_to_previous_screen(qtile):
     i = qtile.screens.index(qtile.current_screen)
     if i != 0:
-        group = qtile.screens[i - 1].group.name
-        qtile.current_window.togroup(group)
+        _move_window_to_screen(qtile, i - 1)
 
 
 def window_to_next_screen(qtile):
     i = qtile.screens.index(qtile.current_screen)
     if i + 1 != len(qtile.screens):
-        group = qtile.screens[i + 1].group.name
-        qtile.current_window.togroup(group)
+        _move_window_to_screen(qtile, i + 1)
 
 
 def switch_screens(qtile):
@@ -223,7 +235,9 @@ def build_net_widget(foreground, background):
     if HAS_PSUTIL and iface:
         return widget.Net(
             interface=iface,
-            format="Net: {down} ↓↑ {up}",
+            format="Net: {down:.2f}Mbps ↓↑ {up:.2f}Mbps",
+            prefix="M",
+            use_bits=True,
             foreground=foreground,
             background=background,
             padding=5,
@@ -538,17 +552,22 @@ def keep_games_unminimized():
     qtile.call_later(0.15, _unminimize_visible_games)
 
 
-@hook.subscribe.client_new
-def route_steam_windows(client):
+def _is_steam_window(client):
     wm_classes = [c.lower() for c in (client.get_wm_class() or [])]
-    screen_index = qtile.current_screen.index if qtile.current_screen else 0
-
     is_steam_client = any(c in ("steam", "steamwebhelper") for c in wm_classes)
     is_steam_game = any(
         c.startswith("steam_app_") or c == "gamescope" for c in wm_classes
     ) or (not is_steam_client and _has_steam_game_env(client))
+    return is_steam_client, is_steam_game
 
-    if is_steam_game:
+
+@hook.subscribe.client_new
+def route_steam_windows(client):
+    wm_type = client.get_wm_type()
+    screen_index = qtile.current_screen.index if qtile.current_screen else 0
+    is_steam_client, is_steam_game = _is_steam_window(client)
+
+    if is_steam_game or (is_steam_client and wm_type in (None, "normal", "dialog")):
         target = group_name("GAME", screen_index)
         if target in qtile.groups_map:
             client.togroup(target, switch_group=True)

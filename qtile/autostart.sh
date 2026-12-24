@@ -15,8 +15,10 @@ if [ "$SESSION_TYPE" = "x11" ]; then
     setxkbmap gb
 fi
 
-# Enable AMDGPU TearFree and 180Hz on both monitors to eliminate screen tearing
-[ "$SESSION_TYPE" = "x11" ] && xrandr --output DisplayPort-0 --mode 1920x1080 --rate 180.00 --set TearFree on --output DisplayPort-1 --mode 1920x1080 --rate 180.00 --right-of DisplayPort-0 --set TearFree on &
+# Enable AMDGPU TearFree and 180Hz if DisplayPort-0 and DisplayPort-1 are connected
+if [ "$SESSION_TYPE" = "x11" ] && xrandr --query 2>/dev/null | grep -q "^DisplayPort-0 connected" && xrandr --query 2>/dev/null | grep -q "^DisplayPort-1 connected"; then
+    xrandr --output DisplayPort-0 --mode 1920x1080 --rate 180.00 --set TearFree on --output DisplayPort-1 --mode 1920x1080 --rate 180.00 --right-of DisplayPort-0 --set TearFree on &
+fi
 
 # Start compositor if you use one (leave commented if another WM handles it)
 # picom &

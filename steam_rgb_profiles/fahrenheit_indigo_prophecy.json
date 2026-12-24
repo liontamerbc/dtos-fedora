@@ -1,0 +1,33 @@
+{
+  "name": "Fahrenheit: Indigo Prophecy Remastered",
+  "appid": "312840",
+  "screen_sync": true,
+  "binaries": [
+    "Fahrenheit"
+  ],
+  "process_names": [
+    "fahrenheit",
+    "fahrenheit.exe"
+  ],
+  "theme": "Blizzard Frost Blue & Indigo Prophecy",
+  "ambient": {
+    "keyboard": "#162A45",
+    "ram_stick_0": "#7FB3D5",
+    "ram_stick_1": "#4B0082",
+    "motherboard": "#1B1464"
+  },
+  "key_overrides": {
+    "wasd": "#85C1E9",
+    "interact": "#D2B4DE",
+    "flashlight": "#EBF5FB",
+    "sprint": "#E74C3C",
+    "crouch": "#6C3483",
+    "tab": "#5DADE2",
+    "space": "#AED6F1",
+    "esc": "#C0392B",
+    "special": {
+      "15": "#7FB3D5",
+      "18": "#8E44AD"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Life is Strange 2 Demo",
+  "appid": "1210810",
+  "screen_sync": true,
+  "binaries": [
+    "LIS2-Win64-Shipping.exe"
+  ],
+  "process_names": [
+    "lis2-win64-shipping.exe",
+    "lis2-win64-shipping"
+  ],
+  "theme": "Pacific Northwest Forest Pine & Wolf Gold",
+  "ambient": {
+    "keyboard": "#1B3B2B",
+    "ram_stick_0": "#2ECC71",
+    "ram_stick_1": "#00D2FF",
+    "motherboard": "#D4AC0D"
+  },
+  "key_overrides": {
+    "wasd": "#2ECC71",
+    "interact": "#00D2FF",
+    "flashlight": "#F1C40F",
+    "sprint": "#E67E22",
+    "crouch": "#8E44AD",
+    "tab": "#00D2FF",
+    "space": "#F1C40F",
+    "esc": "#E74C3C",
+    "special": {
+      "15": "#00D2FF",
+      "18": "#F1C40F"
+    }
+  }
+}

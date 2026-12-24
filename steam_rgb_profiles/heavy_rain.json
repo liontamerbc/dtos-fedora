@@ -1,0 +1,33 @@
+{
+  "name": "Heavy Rain",
+  "appid": "960910",
+  "screen_sync": true,
+  "binaries": [
+    "HeavyRain.exe"
+  ],
+  "process_names": [
+    "heavyrain.exe",
+    "heavyrain"
+  ],
+  "theme": "Downpour Slate Blue & Origami Crimson",
+  "ambient": {
+    "keyboard": "#1C2E4A",
+    "ram_stick_0": "#4A779D",
+    "ram_stick_1": "#B71C1C",
+    "motherboard": "#0D1B2A"
+  },
+  "key_overrides": {
+    "wasd": "#64B5F6",
+    "interact": "#00E5FF",
+    "flashlight": "#CFD8DC",
+    "sprint": "#FF5252",
+    "crouch": "#5C6BC0",
+    "tab": "#4FC3F7",
+    "space": "#FFB300",
+    "esc": "#D32F2F",
+    "special": {
+      "15": "#00E5FF",
+      "18": "#B71C1C"
+    }
+  }
+}
