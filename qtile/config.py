@@ -165,7 +165,7 @@ def total_updates_count():
 # Workspace helpers: per-screen group names and focus helpers
 BASE_GROUPS = ["DEV", "WWW", "SYS", "DOC", "VBOX", "CHAT", "MUS", "VID", "GAME", "GFX"]
 # Use letter tags to keep group names unique per screen without showing numbers.
-SCREEN_TAGS = ["A", "B"]  # Extend if you add more monitors
+SCREEN_TAGS = ["A", "B", "C", "D"]  # Supports up to 4 monitors out of the box
 NUM_SCREENS = len(SCREEN_TAGS)
 
 
@@ -885,18 +885,17 @@ def init_widgets_list(visible_groups, include_systray=True):
     return widgets
 
 
-def init_widgets_screen1():
-    return init_widgets_list([g.name for g in screen_groups[0]], include_systray=True)
-
-
-def init_widgets_screen2():
-    return init_widgets_list([g.name for g in screen_groups[1]], include_systray=False)
+def init_widgets_for_screen(screen_index):
+    return init_widgets_list(
+        [g.name for g in screen_groups[screen_index]],
+        include_systray=(screen_index == 0),
+    )
 
 
 def init_screens():
     return [
-        Screen(top=bar.Bar(widgets=init_widgets_screen1(), opacity=1.0, size=20)),
-        Screen(top=bar.Bar(widgets=init_widgets_screen2(), opacity=1.0, size=20)),
+        Screen(top=bar.Bar(widgets=init_widgets_for_screen(i), opacity=1.0, size=20))
+        for i in range(NUM_SCREENS)
     ]
 
 
